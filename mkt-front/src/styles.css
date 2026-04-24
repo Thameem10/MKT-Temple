@@ -1,0 +1,71 @@
+.bg-image-opacity {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+
+.bg-image-opacity::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("/assets/images/about.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.8; /* Adjust the opacity value as needed */
+  z-index: 0;
+}
+
+.bg-image-opacity::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Adjust the opacity value as needed */
+  z-index: 1;
+}
+
+.bg-image-opacity > * {
+  position: relative;
+  z-index: 2;
+}
+
+.bg-banner-image-opacity {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+
+.bg-banner-image-opacity::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("/assets/images/banner.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.8; /* Adjust the opacity value as needed */
+  z-index: 0;
+}
+
+.bg-banner-image-opacity::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Adjust the opacity value as needed */
+  z-index: 1;
+}
+
+.bg-banner-image-opacity > * {
+  position: relative;
+  z-index: 2;
+}

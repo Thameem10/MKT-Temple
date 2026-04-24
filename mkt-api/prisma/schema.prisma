@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+    id Int @id @default(autoincrement()) @map("admin_id")
+    name String
+    username String
+    email String? @unique
+    country_code String @default("+60")
+    phone String? 
+    status Status @default(active)
+    password String
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    @@map("admins")
+}
+
+model Service {
+    id Int @id @default(autoincrement()) @map("service_id")
+    name String
+    name_in_tamil String
+    description String
+    slug String? @unique
+    price Decimal @default(0) @db.Decimal(10,2)
+    duration String
+    type String?
+    icon String?
+    requirements String[]
+    benefits String[]
+    status Status @default(active)
+    created_by Int
+    updated_by Int
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    @@map("services")
+}
+
+model GalleryCategory {
+    id Int @id @default(autoincrement()) @map("category_id")
+    name String
+    description String
+    slug String? @unique
+    date DateTime @db.Date
+    status GalleryStatus @default(published)
+    thumbnail_image String?
+    created_by Int
+    updated_by Int
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    @@map("gallery_categories")
+    galleries Gallery[]
+}
+
+model Gallery {
+    id Int @id @default(autoincrement()) @map("gallery_id")
+    gallery_categories GalleryCategory @relation(fields: [category_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+    category_id Int
+    name String
+    description String
+    date DateTime @db.Date
+    slug String? @unique
+    status GalleryStatus @default(published)
+    image String?
+    created_by Int
+    updated_by Int
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    @@map("galleries")
+    gallery_images GalleryImage[]
+}
+
+model GalleryImage {
+    id Int @id @default(autoincrement()) @map("gallery_image_id")
+    gallery Gallery @relation(fields: [gallery_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+    gallery_id Int
+    name String
+    status Status @default(active)
+    is_default Boolean @default(false)  
+    created_by Int
+    updated_by Int
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    @@map("gallery_images")
+}
+
+
+model Festival {
+    id Int @id @default(autoincrement()) @map("festival_id")
+    name String
+    name_in_tamil String
+    date DateTime @db.Date
+	time String
+    status Status @default(active)
+    description String
+	location String
+	type String
+	activities String[]
+	slug String? @unique
+    created_by Int
+    updated_by Int
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    @@map("festivals")
+}
+
+model Newsletter{
+    id Int @id @default(autoincrement()) @map("festival_id")
+    email String   @unique
+    created_at DateTime @default(now())
+    updated_at DateTime  @updatedAt
+    @@map("newsletters")
+}
+
+model Volunteer{
+    id Int @id @default(autoincrement()) @map("volunteer_id")
+    name String
+    email String  @unique
+    phone_no String  @unique
+    subject String
+    message String?
+    created_at DateTime @default(now())
+    updated_at DateTime  @updatedAt
+    @@map("volunteers")
+}
+
+model Contact{
+    id Int @id @default(autoincrement()) @map("contact_id")
+    name String
+    email String  @unique
+    phone_no String  @unique
+    subject String
+    message String?
+    created_at DateTime @default(now())
+    updated_at DateTime  @updatedAt
+    @@map("contacts")
+}
+
+model Setting{
+    id Int @id @default(autoincrement()) @map("contact_id")
+    key String @unique
+    value String
+    status Status @default(active)
+    created_at DateTime @default(now())
+    updated_at DateTime  @updatedAt
+    @@map("settings")
+}
+
+model TempleTiming {
+    id Int @id @default(autoincrement()) @map("timing_id")
+    icon String?
+    time String
+    ritual String
+    ritual_in_tamil String
+    description String
+    status Status @default(active)
+    created_by Int
+    updated_by Int
+    created_at DateTime @default(now())
+    updated_at DateTime  @updatedAt
+    @@map("temple_timings")
+}
+
+model TempleResources {
+    id Int @id @default(autoincrement()) @map("resource_id")
+    name String
+    name_in_tamil String
+    description String
+    image String
+    status Status @default(active)
+    created_by Int
+    updated_by Int
+    created_at DateTime @default(now())
+    updated_at DateTime  @updatedAt
+    @@map("temple_resources")
+}
+
+enum Status {
+    active
+    inactive
+}
+
+enum GalleryStatus {
+    active
+    inactive
+    published
+}
